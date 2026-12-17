@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -44,6 +44,7 @@ import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Emulates a temperature/humidity sensor by publishing simulated readings over MQTT. */
 public class SensorEmulator {
   private static final Logger LOGGER = LoggerFactory.getLogger(SensorEmulator.class);
   private static final String T_TEMPLATE =
@@ -56,12 +57,22 @@ public class SensorEmulator {
   private double temperature;
   private double humidity;
 
+  /**
+   * Constructs a sensor emulator.
+   *
+   * @param executorService the executor service used to run background tasks
+   */
   public SensorEmulator(ExecutorService executorService) {
     random = new SecureRandom();
     nextHumidity();
     nextTemparature();
   }
 
+  /**
+   * Starts the sensor emulator.
+   *
+   * @param args program arguments
+   */
   public static void main(String[] args) {
     ExecutorService executorService = Executors.newCachedThreadPool();
     try {
@@ -78,6 +89,11 @@ public class SensorEmulator {
     }
   }
 
+  /**
+   * Connects to the configured MQTT broker and processes console commands until exit.
+   *
+   * @return the process exit code
+   */
   public int run() {
     Properties mqttProperties = new Properties(System.getProperties());
     URL mqttPropertiesUrl =

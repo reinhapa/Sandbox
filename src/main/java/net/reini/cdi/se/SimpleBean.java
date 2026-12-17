@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -28,12 +28,19 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.metrics.annotation.Timed;
 import org.slf4j.Logger;
 
+/** Dependent scoped bean demonstrating constructor injection and interceptor checks. */
 @Check(user = "a")
 @Dependent
 public class SimpleBean {
   private final Logger logger;
   private final TestData data;
 
+  /**
+   * Constructs the bean with the injected logger and test data.
+   *
+   * @param logger the logger to use
+   * @param data the test data to use
+   */
   @Timed
   @Inject
   public SimpleBean(Logger logger, TestData data) {
@@ -41,11 +48,13 @@ public class SimpleBean {
     this.data = data;
   }
 
+  /** Performs a sample operation. */
   @Timed
   public void doSomething() {
     logger.info("doSomething");
   }
 
+  /** Called before the bean is destroyed. */
   @PreDestroy
   public void preDestroy() {
     logger.info("preDestroy() {}", data);

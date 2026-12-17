@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -31,7 +31,20 @@ import jakarta.json.bind.serializer.DeserializationContext;
 import jakarta.json.bind.serializer.JsonbDeserializer;
 import jakarta.json.stream.JsonParser;
 
+/**
+ * Base deserializer that converts a JSON object into a {@link Map} with custom key and value
+ * conversion.
+ */
 public abstract class MapDeserializer<K, V> implements JsonbDeserializer<Map<K, V>> {
+
+  /**
+   * Deserializes the current JSON object into a map, converting each key and value entry.
+   *
+   * @param parser the JSON parser positioned on the object to deserialize
+   * @param ctx the deserialization context
+   * @param rtType the runtime type of the target map
+   * @return the deserialized map
+   */
   @Override
   public Map<K, V> deserialize(JsonParser parser, DeserializationContext ctx, Type rtType) {
     final Map<K, V> result = new HashMap<>();
@@ -43,6 +56,7 @@ public abstract class MapDeserializer<K, V> implements JsonbDeserializer<Map<K, 
 
   abstract V toValue(JsonValue value);
 
+  /** Deserializer converting JSON object entries into a {@code Map<Integer, String>}. */
   public static class IntegerMapDeserializer extends MapDeserializer<Integer, String> {
     @Override
     Integer toKey(String key) {
@@ -55,6 +69,7 @@ public abstract class MapDeserializer<K, V> implements JsonbDeserializer<Map<K, 
     }
   }
 
+  /** Deserializer converting JSON object entries into a {@code Map<Float, SubDataObject>}. */
   public static class FloatMapDeserializer extends MapDeserializer<Float, SubDataObject> {
     @Override
     Float toKey(String key) {

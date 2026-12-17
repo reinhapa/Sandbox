@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -24,6 +24,7 @@ package net.reini.mysql;
 import java.sql.Statement;
 import java.util.function.Consumer;
 
+/** Consumes lines of an SQL dump file, executing each complete statement found. */
 final class ImportAction implements Consumer<String> {
   private final Statement statement;
   private final StringBuilder buffer;

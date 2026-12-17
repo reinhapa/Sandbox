@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -33,9 +33,16 @@ import org.apache.activemq.artemis.jms.client.ActiveMQJMSConnectionFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Demonstrates receiving JMS messages from an Artemis broker queue. */
 public class JmsReceive {
   private static final Logger logger = LoggerFactory.getLogger(JmsReceive.class);
 
+  /**
+   * Connects to the broker, consumes messages from the test queue and logs them.
+   *
+   * @param args command line arguments (unused)
+   * @throws Exception if the connection or consumption fails
+   */
   public static void main(String[] args) throws Exception {
     logger.info("Receive Setup...");
     Destination destination = ActiveMQDestination.fromPrefixedName("queue://TestQueue");

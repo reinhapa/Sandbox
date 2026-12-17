@@ -26,6 +26,9 @@ import java.util.Objects;
 
 import javax.tools.SimpleJavaFileObject;
 
+/**
+ * An in-memory {@link javax.tools.JavaFileObject} holding Java source code as a character sequence.
+ */
 final class CharSequenceJavaFileObject extends SimpleJavaFileObject {
   private final CharSequence content;
 

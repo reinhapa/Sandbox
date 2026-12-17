@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -29,9 +29,17 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Demonstrates scheduling and cancelling a repeating task using a {@link ScheduledExecutorService}.
+ */
 class BeeperControl {
   private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
+  /**
+   * Starts the demo application.
+   *
+   * @param args command line arguments (unused)
+   */
   public static void main(String[] args) {
     try {
       new BeeperControl().beepForAnHour();
@@ -40,6 +48,11 @@ class BeeperControl {
     }
   }
 
+  /**
+   * Schedules a repeating beeper and cancels it after a timeout.
+   *
+   * @throws Exception if the beeper thread is interrupted
+   */
   public void beepForAnHour() throws Exception {
     final Runnable beeper = () -> System.out.println("beep");
 

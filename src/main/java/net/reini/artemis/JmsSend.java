@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -32,7 +32,14 @@ import org.apache.activemq.artemis.jms.client.ActiveMQJMSConnectionFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Demonstrates sending a JMS message to an Artemis broker queue. */
 public class JmsSend {
+  /**
+   * Connects to the broker and sends a sample {@link Order} as an object message to the test queue.
+   *
+   * @param args command line arguments (unused)
+   * @throws Exception if the connection or the send operation fails
+   */
   public static void main(String[] args) throws Exception {
     Logger logger = LoggerFactory.getLogger(JmsSend.class);
     logger.info("Send Setup...");

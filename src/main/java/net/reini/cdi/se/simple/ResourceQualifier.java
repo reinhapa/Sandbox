@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -28,14 +28,30 @@ import java.lang.annotation.Target;
 
 import jakarta.inject.Qualifier;
 
+/** Qualifies injection points that are backed by a {@code @Resource} annotated member. */
 @Qualifier
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER})
 public @interface ResourceQualifier {
 
+  /**
+   * Defines the resource name.
+   *
+   * @return the resource name
+   */
   String name() default "";
 
+  /**
+   * Defines the resource lookup name.
+   *
+   * @return the resource lookup name
+   */
   String lookup() default "";
 
+  /**
+   * Defines the resource mapped name.
+   *
+   * @return the resource mapped name
+   */
   String mappedName() default "";
 }

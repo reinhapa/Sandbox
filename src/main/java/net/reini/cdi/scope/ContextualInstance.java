@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -24,8 +24,18 @@ package net.reini.cdi.scope;
 import jakarta.enterprise.context.spi.Contextual;
 import jakarta.enterprise.context.spi.CreationalContext;
 
+/**
+ * Holds a contextual bean instance together with its creational context so it can later be
+ * destroyed properly.
+ *
+ * @param <T> the type of the contextual instance
+ * @param instance the created bean instance
+ * @param creationalContext the creational context used to create the instance
+ * @param contextual the contextual used to create and destroy the instance
+ */
 record ContextualInstance<T>(
     T instance, CreationalContext<T> creationalContext, Contextual<T> contextual) {
+  /** Destroys the held instance using its creational context. */
   void destroy() {
     contextual.destroy(instance, creationalContext);
   }

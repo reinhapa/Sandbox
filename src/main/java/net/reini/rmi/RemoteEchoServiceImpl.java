@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -25,11 +25,18 @@ import java.io.Serial;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
+/** Remote implementation of {@link RemoteEchoService} delegating to an {@link EchoService}. */
 public class RemoteEchoServiceImpl extends UnicastRemoteObject implements RemoteEchoService {
   @Serial private static final long serialVersionUID = 1L;
 
   private final EchoService echoDelegate;
 
+  /**
+   * Creates a new instance exporting it on an anonymous port.
+   *
+   * @param echoDelegate the delegate used to compute the echo result
+   * @throws RemoteException if the object could not be exported
+   */
   protected RemoteEchoServiceImpl(EchoService echoDelegate) throws RemoteException {
     super();
     this.echoDelegate = echoDelegate;

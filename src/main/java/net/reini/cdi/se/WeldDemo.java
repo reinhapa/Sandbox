@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -54,9 +54,16 @@ import jakarta.enterprise.inject.spi.ProcessInjectionTarget;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Demonstrates CDI SE container bootstrap and usage of pooled injection targets. */
 public class WeldDemo {
   private static Logger logger = LoggerFactory.getLogger(WeldDemo.class);
 
+  /**
+   * Entry point bootstrapping the CDI container and invoking sample beans.
+   *
+   * @param args command line arguments (unused)
+   * @throws Exception if the container fails to initialize or a bean invocation fails
+   */
   public static void main(String[] args) throws Exception {
     SeContainerInitializer initialzer = SeContainerInitializer.newInstance();
     initialzer.addExtensions(new WeldExtension());
@@ -107,6 +114,7 @@ public class WeldDemo {
     }
   }
 
+  /** CDI extension that pools and re-uses instances of {@link Numerator} implementations. */
   static class WeldExtension implements Extension {
     private final List<PooledInjectionTarget<?>> pooledTargets;
 
@@ -133,6 +141,9 @@ public class WeldDemo {
     }
   }
 
+  /**
+   * Injection target decorator that pools created instances for re-use instead of disposing them.
+   */
   static class PooledInjectionTarget<X> implements InjectionTarget<X> {
     private InjectionTarget<X> delegate;
     private Function<CreationalContext<X>, InterceptionFactory<X>> interceptorFunction;

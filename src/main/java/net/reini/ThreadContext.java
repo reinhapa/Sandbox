@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -21,4 +21,9 @@
 
 package net.reini;
 
+/**
+ * Placeholder for a thread-bound context holder of type {@code T}.
+ *
+ * @param <T> the type of context value held
+ */
 public final class ThreadContext<T> {}

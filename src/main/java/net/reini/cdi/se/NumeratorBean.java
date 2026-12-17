@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -29,6 +29,7 @@ import jakarta.inject.Inject;
 
 import org.slf4j.Logger;
 
+/** Default implementation of {@link Numerator} generating UUID based values per instance. */
 public class NumeratorBean implements Numerator {
   static long instancecount;
 
@@ -37,17 +38,24 @@ public class NumeratorBean implements Numerator {
   long instance;
   long counter;
 
+  /** Called after construction, assigning a unique instance number. */
   @PostConstruct
   public void postConstruct() {
     logger.debug("postConstruct() {}", this);
     instance = instancecount++;
   }
 
+  /** Called before the bean is destroyed. */
   @PreDestroy
   public void preDestroy() {
     logger.debug("preDestroy() {}", this);
   }
 
+  /**
+   * Returns a new unique value based on the instance number and an incrementing counter.
+   *
+   * @return the next unique value
+   */
   @Override
   public String nextValue() {
     logger.debug("nextValue() {}", this);

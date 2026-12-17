@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -69,12 +69,14 @@ public class TestWriterBean {
 
   @Resource TransactionSynchronizationRegistry reg;
 
+  /** Initializes the underlying test cache. */
   @PostConstruct
   public void init() {
     CacheManager manager = Caching.getCachingProvider().getCacheManager();
     cache = manager.createCache("test", new MutableConfiguration<>());
   }
 
+  /** Periodically updates the test cache and fires a {@link ValueEvent}. */
   @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
   @Schedule(second = "*/5", minute = "*", hour = "*", persistent = false)
   public void test() {
@@ -91,6 +93,7 @@ public class TestWriterBean {
     LoggerFactory.getLogger(getClass()).info("done");
   }
 
+  /** Cache entry listener configuration that listens for updated and removed events. */
   static class TestCacheEntryListenerConfiguration<K, V>
       implements CacheEntryListenerConfiguration<K, V> {
     private static final long serialVersionUID = 1L;
@@ -118,6 +121,7 @@ public class TestWriterBean {
     }
   }
 
+  /** Cache entry listener that logs removed and updated cache entry events. */
   static class EventListener<K, V>
       implements CacheEntryRemovedListener<K, V>, CacheEntryUpdatedListener<K, V> {
     @Override

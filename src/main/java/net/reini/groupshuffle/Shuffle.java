@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -37,11 +37,25 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
+/**
+ * JavaFX application that lets the user shuffle participants into a configurable number of groups.
+ */
 public class Shuffle extends Application {
+
+  /**
+   * Launches the JavaFX application.
+   *
+   * @param args program arguments
+   */
   public static void main(String[] args) {
     launch(args);
   }
 
+  /**
+   * Builds and shows the primary stage containing the shuffle buttons and result text area.
+   *
+   * @param primaryStage the primary stage provided by the JavaFX runtime
+   */
   @Override
   public void start(Stage primaryStage) {
     Button editBtn = new Button("Edit");
@@ -72,6 +86,7 @@ public class Shuffle extends Application {
     primaryStage.show();
   }
 
+  /** Button that triggers a shuffle into a fixed number of groups when clicked. */
   class ShuffleButton extends Button {
     ShuffleButton(int groups, IntConsumer shuffleAction) {
       super(String.valueOf(groups));

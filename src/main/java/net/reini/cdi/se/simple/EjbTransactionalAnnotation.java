@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -25,11 +25,13 @@ import jakarta.enterprise.util.AnnotationLiteral;
 
 import net.reini.cdi.se.EjbTransactional;
 
+/** Annotation literal implementation of {@link EjbTransactional}. */
 @SuppressWarnings("all")
 class EjbTransactionalAnnotation extends AnnotationLiteral<EjbTransactional>
     implements EjbTransactional {
   private static final long serialVersionUID = 1L;
 
+  /** Shared singleton instance of this annotation literal. */
   public static final EjbTransactionalAnnotation INSTANCE = new EjbTransactionalAnnotation();
 
   private EjbTransactionalAnnotation() {}

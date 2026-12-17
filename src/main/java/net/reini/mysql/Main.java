@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -28,7 +28,13 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/** JavaFX application entry point for the MySQL import toolbox. */
 public class Main extends Application {
+  /**
+   * Loads and shows the main application window.
+   *
+   * @param primaryStage the primary stage provided by the JavaFX runtime
+   */
   @Override
   public void start(Stage primaryStage) {
     try {
@@ -42,6 +48,11 @@ public class Main extends Application {
     }
   }
 
+  /**
+   * Launches the JavaFX application.
+   *
+   * @param args the command line arguments
+   */
   public static void main(String[] args) {
     launch(args);
   }

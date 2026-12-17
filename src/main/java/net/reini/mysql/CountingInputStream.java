@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.function.IntConsumer;
 
+/** An input stream that notifies a consumer about the number of bytes read. */
 final class CountingInputStream extends FilterInputStream {
   private final CalculationFunction readBytesFunction;
 
@@ -50,8 +51,15 @@ final class CountingInputStream extends FilterInputStream {
     return readBytesFunction.apply(super.read(b, off, len));
   }
 
+  /** Applies a calculation to a read result value. */
   @FunctionalInterface
   interface CalculationFunction {
+    /**
+     * Applies this function to the given read result.
+     *
+     * @param value the value returned by the underlying read operation
+     * @return the (possibly unmodified) value
+     */
     int apply(int value);
   }
 }

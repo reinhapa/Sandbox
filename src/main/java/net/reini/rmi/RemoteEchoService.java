@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -24,6 +24,14 @@ package net.reini.rmi;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
+/** Defines a remotely accessible echo service. */
 public interface RemoteEchoService extends Remote {
+  /**
+   * Echos the given input string.
+   *
+   * @param input input string to be echoed
+   * @return the input string as echo
+   * @throws RemoteException if a communication error occurs
+   */
   public String echo(String input) throws RemoteException;
 }
