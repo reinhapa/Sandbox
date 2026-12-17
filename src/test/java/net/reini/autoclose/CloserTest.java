@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -21,77 +21,64 @@
 
 package net.reini.autoclose;
 
-import static org.easymock.EasyMock.createStrictMock;
-import static org.easymock.EasyMock.expectLastCall;
-import static org.easymock.EasyMock.replay;
-import static org.easymock.EasyMock.verify;
-import static org.junit.Assert.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.fail;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InOrder;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoSettings;
 
-public class CloserTest {
-  private AutoCloseable closeable1;
-  private AutoCloseable closeable2;
-  private AutoCloseable closeable3;
+@MockitoSettings
+class CloserTest {
+  @Mock AutoCloseable closeable1;
+  @Mock AutoCloseable closeable2;
+  @Mock AutoCloseable closeable3;
 
-  @Before
-  public void setUp() {
-    closeable1 = createStrictMock(AutoCloseable.class);
-    closeable2 = createStrictMock(AutoCloseable.class);
-    closeable3 = createStrictMock(AutoCloseable.class);
+  @AfterEach
+  void verifyMocks() {
+    verifyNoMoreInteractions(closeable1, closeable2, closeable3);
   }
 
   @Test
-  public void closeAllWithoutError() throws Exception {
-    closeable3.close();
-    closeable2.close();
-    closeable1.close();
-
-    replayAll();
+  void closeAllWithoutError() throws Exception {
     Closer.close(closeable1, closeable2, closeable3);
-    verifyAll();
+
+    InOrder inOrder = inOrder(closeable1, closeable2, closeable3);
+    inOrder.verify(closeable3).close();
+    inOrder.verify(closeable2).close();
+    inOrder.verify(closeable1).close();
   }
 
   @Test
-  public void closeAllWithErrorOnFirst() throws Exception {
+  void closeAllWithErrorOnFirst() throws Exception {
     Exception expected = new Exception("error1");
+    doThrow(expected).when(closeable3).close();
 
-    closeable3.close();
-    expectLastCall().andThrow(expected);
-    closeable2.close();
-    closeable1.close();
-
-    replayAll();
     try {
       Closer.close(closeable1, closeable2, closeable3);
       fail("exception expected");
     } catch (Exception e) {
-      assertEquals(expected, e);
+      assertThat(e).isEqualTo(expected);
     }
-    verifyAll();
+
+    InOrder inOrder = inOrder(closeable1, closeable2, closeable3);
+    inOrder.verify(closeable3).close();
+    inOrder.verify(closeable2).close();
+    inOrder.verify(closeable1).close();
   }
 
   @Test
-  public void closeAllWithErrorOnSubsequent() throws Exception {
-    closeable3.close();
-    closeable2.close();
-    closeable1.close();
-
-    replayAll();
+  void closeAllWithErrorOnSubsequent() throws Exception {
     Closer.close(closeable1, closeable2, closeable3);
-    verifyAll();
-  }
 
-  private void verifyAll() {
-    verify(closeable1);
-    verify(closeable2);
-    verify(closeable3);
-  }
-
-  private void replayAll() {
-    replay(closeable1);
-    replay(closeable2);
-    replay(closeable3);
+    InOrder inOrder = inOrder(closeable1, closeable2, closeable3);
+    inOrder.verify(closeable3).close();
+    inOrder.verify(closeable2).close();
+    inOrder.verify(closeable1).close();
   }
 }
