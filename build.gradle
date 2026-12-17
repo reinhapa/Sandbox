@@ -2,7 +2,6 @@ plugins {
   id 'java-library'
   id 'war'
   id 'eclipse-wtp'
-  id 'com.github.ben-manes.versions' version '0.67.0'
   id 'com.google.osdetector' version '1.7.3'
   id 'com.diffplug.spotless' version '8.12.0'
   id 'net.nemerosa.versioning' version '4.0.1'
@@ -17,7 +16,7 @@ ext.platform = osdetector.os == 'osx' ? 'mac' : osdetector.os == 'windows' ? 'wi
 
 java {
   toolchain {
-    languageVersion = JavaLanguageVersion.of(25)
+    languageVersion = JavaLanguageVersion.of(26)
   }
   withJavadocJar()
   withSourcesJar()
@@ -241,19 +240,6 @@ jar {
     metaInf {
       from file('.')
       include 'LICENSE'
-    }
-  }
-}
-
-dependencyUpdates.resolutionStrategy {
-  componentSelection { rules ->
-    rules.all { ComponentSelection selection ->
-      boolean rejected = ['alpha', 'beta', 'rc', 'cr', 'm', 'preview', 'b', 'pr', 'ea'].any { qualifier ->
-        selection.candidate.version ==~ /(?i).*[.-]${qualifier}[.\d-+]*/
-      }
-      if (rejected) {
-        selection.reject('Release candidate')
-      }
     }
   }
 }
