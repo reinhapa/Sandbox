@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -26,9 +26,16 @@ import java.util.Map;
 
 import jakarta.json.bind.annotation.JsonbTransient;
 
+/** Simple map-like container holding {@link SubDataObject} values keyed by a string. */
 public class MapLikeObject {
   @JsonbTransient private Map<String, SubDataObject> values;
 
+  /**
+   * Associates the given sub data object with the given key.
+   *
+   * @param key the key to associate the value with
+   * @param subDataObject the value to store
+   */
   public void put(String key, SubDataObject subDataObject) {
     if (values == null) {
       values = new HashMap<>();

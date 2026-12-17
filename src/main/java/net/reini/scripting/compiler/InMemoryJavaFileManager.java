@@ -34,6 +34,9 @@ import javax.tools.JavaFileObject;
 import javax.tools.JavaFileObject.Kind;
 import javax.tools.StandardLocation;
 
+/**
+ * A {@link JavaFileManager} that keeps compiled classes in memory instead of writing them to disk.
+ */
 final class InMemoryJavaFileManager extends ForwardingJavaFileManager<JavaFileManager> {
   private final Map<String, ByteArrayJavaClassFileObject> compiledClasses;
 

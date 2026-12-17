@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -24,11 +24,18 @@ package net.reini.cdi.se.simple;
 import jakarta.annotation.Resource;
 import jakarta.enterprise.util.AnnotationLiteral;
 
+/** Annotation literal implementation of {@link ResourceQualifier}. */
 @SuppressWarnings("all")
 class ResourceQualifierAnnotation extends AnnotationLiteral<ResourceQualifier>
     implements ResourceQualifier {
   private static final long serialVersionUID = 1L;
 
+  /**
+   * Creates a resource qualifier literal from the given {@link Resource} annotation.
+   *
+   * @param resource the resource annotation to derive the qualifier from
+   * @return a new resource qualifier literal
+   */
   public static ResourceQualifierAnnotation of(Resource resource) {
     return new ResourceQualifierAnnotation(
         resource.name(), resource.mappedName(), resource.lookup());

@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -28,8 +28,15 @@ import jakarta.enterprise.inject.spi.InjectionPoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Produces {@link Logger} instances scoped to the injecting bean's class. */
 @ApplicationScoped
 public class LoggerProducer {
+  /**
+   * Produces a logger named after the bean class of the given injection point.
+   *
+   * @param io the injection point requesting the logger
+   * @return a logger for the injection point's bean class
+   */
   @Produces
   public Logger logger(InjectionPoint io) {
     return LoggerFactory.getLogger(io.getBean().getBeanClass());

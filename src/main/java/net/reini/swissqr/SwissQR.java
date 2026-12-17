@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -41,10 +41,19 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
+/**
+ * Generates a Swiss QR code (QR bill payload) with the Swiss cross overlay and writes it as PNG.
+ */
 public class SwissQR {
   private static final String DEMO_PAYLOAD =
       "SPC\n0001\n1\nCH4431999123000889012\nRobert Schneider AG\nVia Casa Postale\n1268/2/22\n2501\nBiel\nCH\nRobert Schneider Services Switzerland AG\nVia Casa Postale\n1268/3/1\n2501\nBiel\nCH\n123949.75\nCHF\n2017-10-30\nPia-Maria Rutschmann-Schnyder\nGrosse Marktgasse\n28/5\n9400\nRorschach\nCH\nQRR\n210000000003139471430009017\nBeachten sie unsere Sonderangebotswoche bis 23.02.2017!##SR1;/CINV/AbC123456789012/ / 20170213/RFB/CHE-102.673.831/PUR/ORD/TXT/123457688\n1;1.1;1278564;1A-2F-43-AC-9B-33-21-B0-CC-D4-28-56;TCXVMKC22;2017-02-10T15:12:39;2017-02-10T15:18:16\n2;2a-2.2r;_R1-CH2_ConradCH-2074-1_3350_2017-03-13T10:23:47_16,99_0,00_0,00_0,00_0,00_+8FADt/DQ=_1==";
 
+  /**
+   * Generates the Swiss QR code image and writes it to {@code swissqrcode.png}.
+   *
+   * @param args optional single argument with the QR bill payload; if omitted a demo payload is
+   *     used
+   */
   public static void main(String[] args) {
     String payload;
     if (args.length < 1) {

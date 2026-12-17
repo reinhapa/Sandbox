@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -53,15 +53,28 @@ import org.slf4j.LoggerFactory;
 
 import net.reini.cdi.se.TestApplication;
 
+/** CDI extension that injects resource dependent annotations and collects startup beans. */
 public class ResourceExtension implements Extension {
   private static final Logger logger = LoggerFactory.getLogger(ResourceExtension.class);
 
   private final Consumer<StartupBean> startupBeans;
 
+  /**
+   * Constructs the extension.
+   *
+   * @param startupBeans callback invoked for each discovered {@code @Startup} bean
+   */
   public ResourceExtension(Consumer<StartupBean> startupBeans) {
     this.startupBeans = startupBeans;
   }
 
+  /**
+   * Observes annotated types carrying EJB or resource related annotations and configures resource
+   * injection and startup bean collection accordingly.
+   *
+   * @param <T> the observed bean type
+   * @param pat the annotated type being processed
+   */
   public <T> void processAnnotatedType(
       @Observes
           @WithAnnotations({
@@ -79,24 +92,22 @@ public class ResourceExtension implements Extension {
     AnnotatedTypeConfigurator<T> configureAnnotatedType = pat.configureAnnotatedType();
     configureAnnotatedType
         .filterFields(f -> f.isAnnotationPresent(Resource.class))
-        .forEach(
-            configurator -> {
-              configurator
-                  .add(InjectionAnnotation.INSTANCE)
-                  .add(
-                      ResourceQualifierAnnotation.of(
-                          configurator.getAnnotated().getAnnotation(Resource.class)));
-            });
+        .forEach(configurator -> {
+          configurator
+              .add(InjectionAnnotation.INSTANCE)
+              .add(
+                  ResourceQualifierAnnotation.of(
+                      configurator.getAnnotated().getAnnotation(Resource.class)));
+        });
     configureAnnotatedType
         .filterMethods(m -> m.isAnnotationPresent(Resource.class))
-        .forEach(
-            configurator -> {
-              configurator
-                  .add(InjectionAnnotation.INSTANCE)
-                  .add(
-                      ResourceQualifierAnnotation.of(
-                          configurator.getAnnotated().getAnnotation(Resource.class)));
-            });
+        .forEach(configurator -> {
+          configurator
+              .add(InjectionAnnotation.INSTANCE)
+              .add(
+                  ResourceQualifierAnnotation.of(
+                      configurator.getAnnotated().getAnnotation(Resource.class)));
+        });
 
     AnnotatedType<T> annotated = configureAnnotatedType.getAnnotated();
     if (annotated.isAnnotationPresent(Singleton.class)) {
@@ -113,6 +124,12 @@ public class ResourceExtension implements Extension {
     }
   }
 
+  /**
+   * Observes EJB annotated types and adds the {@link EjbTransactionalAnnotation} to them.
+   *
+   * @param <T> the observed bean type
+   * @param pat the annotated type being processed
+   */
   public <T> void processEjb(
       @Observes
           @WithAnnotations({
@@ -125,10 +142,20 @@ public class ResourceExtension implements Extension {
     pat.configureAnnotatedType().add(EjbTransactionalAnnotation.INSTANCE);
   }
 
+  /**
+   * Observes processed session beans, logging the EJB name.
+   *
+   * @param event the processed session bean event
+   */
   public void processSessionBean(@Observes ProcessSessionBean<?> event) {
     System.err.println(event.getEjbName());
   }
 
+  /**
+   * Observes processed managed beans, logging their injection points.
+   *
+   * @param event the processed managed bean event
+   */
   public void processManagedBean(@Observes ProcessManagedBean<?> event) {
     Bean<?> bean = event.getBean();
     for (InjectionPoint injectionPoint : bean.getInjectionPoints()) {
@@ -148,6 +175,11 @@ public class ResourceExtension implements Extension {
     }
   }
 
+  /**
+   * Observes processed beans, logging the injection points of {@link TestApplication}.
+   *
+   * @param bean the processed bean event
+   */
   public void observe(@Observes ProcessBean<?> bean) {
     if (TestApplication.class.equals(bean.getBean().getBeanClass())) {
       System.err.println(bean.getBean().getInjectionPoints());

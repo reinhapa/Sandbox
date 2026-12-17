@@ -23,6 +23,7 @@ package net.reini.scripting;
 
 import java.util.Map;
 
+/** Represents a compiled script that can be executed with a given session context and variables. */
 @FunctionalInterface
 public interface IScriptCodeExecutable {
 

@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -27,8 +27,14 @@ import java.util.Date;
 import javax.print.PrintService;
 import javax.print.PrintServiceLookup;
 
+/** Periodically lists the available print services until the user hits enter. */
 public class PrinterLookupLoop {
 
+  /**
+   * Starts the printer lookup loop.
+   *
+   * @param args program arguments
+   */
   public static void main(String[] args) {
     try {
       while (System.in.available() == 0) {

@@ -21,6 +21,7 @@
 
 package net.reini.scripting;
 
+/** Provides contextual information about the current script execution session. */
 public interface SessionContext {
   /**
    * Returns the session id.

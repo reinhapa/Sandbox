@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -34,9 +34,16 @@ import jakarta.enterprise.inject.spi.Extension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Demonstrates a custom CDI normal scope by activating and deactivating it around bean usage. */
 public class ScopeDemo {
   private static final Logger LOGGER = LoggerFactory.getLogger(ScopeDemo.class);
 
+  /**
+   * Boots a CDI SE container, activates the demo scope, invokes a scoped bean twice and deactivates
+   * the scope again.
+   *
+   * @param args command line arguments (unused)
+   */
   public static void main(String[] args) {
     SeContainerInitializer initialzer = SeContainerInitializer.newInstance();
     initialzer.addExtensions(new ScopeExtension());
@@ -58,7 +65,14 @@ public class ScopeDemo {
     app.helloWorld(helloWorld -> LOGGER.info("{} -> helloWorld() -> {}", app, helloWorld));
   }
 
+  /** CDI portable extension registering the custom {@link DemoContext}. */
   static class ScopeExtension implements Extension {
+    /**
+     * Registers the {@link DemoContext} as a CDI context and bean.
+     *
+     * @param event the after bean discovery event used to add the context and bean
+     * @param beanManager the bean manager of the current CDI container
+     */
     void afterBeanDiscovery(@Observes AfterBeanDiscovery event, BeanManager beanManager) {
       final DemoContext context = new DemoContextImpl();
 

@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -39,6 +39,7 @@ import javafx.beans.property.StringProperty;
 import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 
+/** JavaFX service that imports a gzipped SQL dump file into a MySQL database. */
 final class ImportService extends Service<Boolean> {
   private final StringProperty fileName;
   private final StringProperty jdbcUrl;
@@ -73,6 +74,7 @@ final class ImportService extends Service<Boolean> {
     return new ImportTask();
   }
 
+  /** Background task performing the actual import of the SQL dump file. */
   final class ImportTask extends Task<Boolean> {
     long max;
     long work;

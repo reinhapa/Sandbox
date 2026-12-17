@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -32,6 +32,10 @@ import jakarta.enterprise.inject.spi.BeanManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * {@link DemoContext} wrapper that delegates to another context instance while tracking whether
+ * this instance was the one that activated it, so it only deactivates it when appropriate.
+ */
 @Vetoed
 class InjectableContext implements DemoContext {
   private static final Logger LOGGER = LoggerFactory.getLogger(InjectableContext.class);
@@ -41,6 +45,12 @@ class InjectableContext implements DemoContext {
 
   private boolean isActivator;
 
+  /**
+   * Creates a new injectable context delegating to the given context.
+   *
+   * @param delegate the context to delegate to
+   * @param beanManager the bean manager used to check context activation state
+   */
   InjectableContext(DemoContext delegate, BeanManager beanManager) {
     this.delegate = delegate;
     this.beanManager = beanManager;

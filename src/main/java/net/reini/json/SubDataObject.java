@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016-2021 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -21,10 +21,12 @@
 
 package net.reini.json;
 
+/** Simple data holder used as example value object for JSON (de-)serialization. */
 public class SubDataObject {
   private String value1;
   private String value2;
 
+  /** Constructs an empty sub data object. */
   public SubDataObject() {}
 
   SubDataObject(String value1, String value2) {

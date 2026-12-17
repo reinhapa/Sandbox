@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -38,6 +38,7 @@ import org.slf4j.Logger;
 // @Singleton // geht nicht
 // @Dependent // geht
 // @ManagedBean // geht nicht
+/** Application scoped CDI bean used to demonstrate injection and transactional interceptors. */
 public class TestApplication {
   @Inject Logger logger;
   @Inject SimpleBean simpleBean;
@@ -47,21 +48,33 @@ public class TestApplication {
 
   TransactionManager transactionManager;
 
+  /**
+   * Sets the transaction manager resource.
+   *
+   * @param transactionManager the transaction manager to use
+   */
   @Resource
   public void setTransactionManager(TransactionManager transactionManager) {
     this.transactionManager = transactionManager;
   }
 
+  /** Called after construction and dependency injection is complete. */
   @PostConstruct
   public void postConstruct() {
     logger.info("postConstruct()");
   }
 
+  /** Called before the bean is destroyed. */
   @PreDestroy
   public void preDestroy() {
     logger.info("preDestroy()");
   }
 
+  /**
+   * Performs a sample transactional operation.
+   *
+   * @return a greeting string including the current data source and transaction manager
+   */
   @EjbTransactional
   public String helloWorld() {
     logger.info("Called helloWorld() - dataSource: {}", dataSource);

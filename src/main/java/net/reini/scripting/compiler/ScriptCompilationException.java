@@ -32,27 +32,56 @@ public class ScriptCompilationException extends Exception {
 
   private final transient List<Diagnostic<? extends JavaFileObject>> diagnostics;
 
+  /**
+   * Creates a new exception with the given detail message.
+   *
+   * @param message the detail message
+   */
   public ScriptCompilationException(String message) {
     super(message);
     this.diagnostics = List.of();
   }
 
+  /**
+   * Creates a new exception with the given detail message and cause.
+   *
+   * @param message the detail message
+   * @param cause the cause of this exception
+   */
   public ScriptCompilationException(String message, Throwable cause) {
     super(message, cause);
     this.diagnostics = List.of();
   }
 
+  /**
+   * Creates a new exception with the given cause.
+   *
+   * @param cause the cause of this exception
+   */
   public ScriptCompilationException(Throwable cause) {
     super(cause);
     this.diagnostics = List.of();
   }
 
+  /**
+   * Creates a new exception with the given detail message and compiler diagnostics.
+   *
+   * @param message the detail message
+   * @param diagnostics the compiler diagnostics captured during compilation
+   */
   public ScriptCompilationException(
       String message, List<Diagnostic<? extends JavaFileObject>> diagnostics) {
     super(message);
     this.diagnostics = diagnostics != null ? List.copyOf(diagnostics) : List.of();
   }
 
+  /**
+   * Creates a new exception with the given detail message, cause and compiler diagnostics.
+   *
+   * @param message the detail message
+   * @param cause the cause of this exception
+   * @param diagnostics the compiler diagnostics captured during compilation
+   */
   public ScriptCompilationException(
       String message, Throwable cause, List<Diagnostic<? extends JavaFileObject>> diagnostics) {
     super(message, cause);

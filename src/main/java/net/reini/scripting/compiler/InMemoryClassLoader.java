@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+/** A {@link ClassLoader} that defines classes from bytecode held in memory. */
 final class InMemoryClassLoader extends ClassLoader {
   private final Map<String, byte[]> byteCodes;
 

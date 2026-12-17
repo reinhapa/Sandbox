@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -32,6 +32,7 @@ import jakarta.enterprise.context.spi.CreationalContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/** Simple demo context implementaton. */
 public class DemoContextImpl implements DemoContext {
   private static final Logger LOGGER = LoggerFactory.getLogger(DemoContextImpl.class);
 
@@ -39,6 +40,7 @@ public class DemoContextImpl implements DemoContext {
   // thread
   private final ThreadLocal<Map<Contextual<?>, ContextualInstance<?>>> currentContext;
 
+  /** Initializes the context instance. */
   public DemoContextImpl() {
     currentContext = new ThreadLocal<>();
   }

@@ -30,6 +30,10 @@ import java.util.Objects;
 
 import javax.tools.SimpleJavaFileObject;
 
+/**
+ * An in-memory {@link javax.tools.JavaFileObject} that stores compiled class bytecode in a byte
+ * array.
+ */
 final class ByteArrayJavaClassFileObject extends SimpleJavaFileObject {
   private final ByteArrayOutputStream outputStream;
 

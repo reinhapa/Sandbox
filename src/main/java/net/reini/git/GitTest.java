@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2025 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -39,12 +39,20 @@ import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.lib.RepositoryBuilder;
 
 /**
+ * Does a couple of git related tests.
+ *
  * @author patrick.reinhart
  */
 public class GitTest {
   static final Pattern gitIgnorePattern = Pattern.compile("^.*(/|)\\.gitignore$");
   static final Pattern jazzIgnorePattern = Pattern.compile("^.*(/|)\\.jazzignore$");
 
+  /**
+   * Runs the git test.
+   *
+   * @param args the command line arguments
+   * @throws Exception if any error occurs
+   */
   public static void main(String[] args) throws Exception {
     Path gitDir = Paths.get("/tmp/test");
 
@@ -122,6 +130,7 @@ public class GitTest {
     }
   }
 
+  /** Callback invoked for each element found while walking the GIT directory. */
   interface ElementCallback {
     /**
      * @param gitRoot GIT root directory

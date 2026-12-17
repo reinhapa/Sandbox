@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -25,10 +25,16 @@ import java.util.UUID;
 
 import jakarta.enterprise.inject.Vetoed;
 
+/** Simple data holder wrapping a {@link UUID}, excluded from automatic bean discovery. */
 @Vetoed
 public class TestData {
   private UUID uuid;
 
+  /**
+   * Constructs test data with the given id.
+   *
+   * @param uuid the id to wrap
+   */
   TestData(UUID uuid) {
     this.uuid = uuid;
   }

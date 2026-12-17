@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -24,9 +24,11 @@ package net.reini.cdi.se.simple;
 import jakarta.enterprise.util.AnnotationLiteral;
 import jakarta.inject.Inject;
 
+/** Annotation literal implementation of {@link Inject}. */
 public final class InjectionAnnotation extends AnnotationLiteral<Inject> {
   private static final long serialVersionUID = 1L;
 
+  /** Shared singleton instance of this annotation literal. */
   static final InjectionAnnotation INSTANCE = new InjectionAnnotation();
 
   private InjectionAnnotation() {}

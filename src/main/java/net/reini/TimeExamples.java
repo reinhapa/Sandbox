@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -26,7 +26,13 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
+/** Demonstrates parsing and zoning of date/time values using the {@code java.time} API. */
 public class TimeExamples {
+  /**
+   * Runs the date/time parsing and zoning demo.
+   *
+   * @param args command line arguments (unused)
+   */
   public static void main(String[] args) {
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MM uuuu HH:mm:ss");
     LocalDateTime dateTime = LocalDateTime.parse("01 02 1903 12:34:56", formatter);

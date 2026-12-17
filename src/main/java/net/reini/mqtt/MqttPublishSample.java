@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -42,8 +42,16 @@ import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+/**
+ * Sample that connects to an MQTT broker, subscribes to configured topics and publishes messages.
+ */
 public class MqttPublishSample {
 
+  /**
+   * Starts the sample application.
+   *
+   * @param args program arguments
+   */
   public static void main(String[] args) {
     Properties mqttProperties = new Properties(System.getProperties());
     URL mqttPropertiesUrl =

@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -26,10 +26,18 @@ import java.util.List;
 
 import jakarta.enterprise.inject.Instance;
 
+/** Describes a CDI bean marked with {@code @Startup} that should be eagerly instantiated. */
 public final class StartupBean {
   private final Class<?> javaClass;
   private final List<Annotation> annotations;
 
+  /**
+   * Creates a new startup bean descriptor.
+   *
+   * @param javaClass the bean's class
+   * @param annotations the bean's qualifier annotations
+   * @return a new startup bean descriptor
+   */
   public static StartupBean create(Class<?> javaClass, List<Annotation> annotations) {
     return new StartupBean(javaClass, annotations);
   }
@@ -39,6 +47,11 @@ public final class StartupBean {
     this.annotations = annotations;
   }
 
+  /**
+   * Resolves and starts the described bean from the given CDI instance.
+   *
+   * @param cdi the CDI instance to resolve the bean from
+   */
   public void start(Instance<Object> cdi) {
     cdi.select(javaClass, annotations.toArray(Annotation[]::new)).get().toString();
   }

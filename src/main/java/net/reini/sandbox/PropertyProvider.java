@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -27,8 +27,15 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.enterprise.inject.spi.InjectionPoint;
 
+/** Produces values for {@link SystemProperty} qualified injection points from system properties. */
 @ApplicationScoped
 public class PropertyProvider {
+  /**
+   * Produces the system property value for the given injection point.
+   *
+   * @param ip the injection point requesting the property value
+   * @return the value of the resolved system property
+   */
   @Produces
   @SystemProperty
   public String getStringProperty(InjectionPoint ip) {

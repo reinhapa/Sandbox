@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -44,13 +44,21 @@ import jakarta.transaction.Transaction;
 import jakarta.transaction.TransactionManager;
 import jakarta.transaction.TransactionSynchronizationRegistry;
 
+/** Produces fake resource instances for {@code @Resource} annotated injection points. */
 @ApplicationScoped
 public class ResourceProvider {
 
+  /** Constructs the resource provider. */
   public ResourceProvider() {
     System.out.println("init net.reini.cdi.se.TestResourceInjectionServices");
   }
 
+  /**
+   * Produces a fake {@link DataSource} instance.
+   *
+   * @param ip the injection point requesting the data source
+   * @return a fake data source instance
+   */
   @Produces
   @ResourceQualifier(lookup = "java:global/env/jdbc/CustomerDatasource")
   public DataSource provideDataSource(InjectionPoint ip) {
@@ -104,6 +112,12 @@ public class ResourceProvider {
     };
   }
 
+  /**
+   * Produces a fake {@link TransactionManager} instance.
+   *
+   * @param ip the injection point requesting the transaction manager
+   * @return a fake transaction manager instance
+   */
   @Default
   @Produces
   @ResourceQualifier
@@ -157,6 +171,12 @@ public class ResourceProvider {
     };
   }
 
+  /**
+   * Produces a fake {@link TransactionSynchronizationRegistry} instance.
+   *
+   * @param ip the injection point requesting the registry
+   * @return a fake transaction synchronization registry instance
+   */
   @Default
   @Produces
   @ResourceQualifier

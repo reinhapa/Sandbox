@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -30,17 +30,20 @@ import jakarta.inject.Inject;
 
 import org.slf4j.Logger;
 
+/** EJB singleton bean started eagerly at application startup. */
 @Startup
 @Singleton
 @Default
 public class SingletonBean {
   @Inject Logger logger;
 
+  /** Called after construction and dependency injection is complete. */
   @PostConstruct
   public void postConstruct() {
     logger.info("postConstruct()");
   }
 
+  /** Called before the bean is destroyed. */
   @PreDestroy
   public void preDestroy() {
     logger.info("preDestroy()");
