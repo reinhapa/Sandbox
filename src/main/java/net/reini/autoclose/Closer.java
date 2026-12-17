@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2016, 2024 Patrick Reinhart
+ * Copyright (c) 2016, 2026 Patrick Reinhart
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
  * associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -26,9 +26,9 @@ public class Closer {
   @SuppressWarnings("unchecked")
   public static <X extends Throwable> void close(AutoCloseable... closeables) throws X {
     Exception rootException = null;
-    for (AutoCloseable closeable : closeables) {
+    for (int i = closeables.length - 1; i >= 0; i--) {
       try {
-        closeable.close();
+        closeables[i].close();
       } catch (Exception e) {
         if (rootException == null) {
           rootException = e;
